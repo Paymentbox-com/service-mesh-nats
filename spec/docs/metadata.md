@@ -39,6 +39,10 @@ stops waiting, to allow for the time the request takes to reach the handler
 and its reply takes to return. The caller's timeout starts when the request
 is sent, so the request's own travel time is already used when it arrives.
 
+A request whose time left is no more than its offset is not sent, as
+described under [Requests Without Enough
+Time](settings.md#requests-without-enough-time).
+
 A request depends on another service's reply arriving, not only on the NATS
 server, so its deadline is the one most affected by latency. JetStream
 deadlines are set by the server's ack wait and take no offset.

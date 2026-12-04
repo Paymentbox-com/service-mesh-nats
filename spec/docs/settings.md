@@ -78,14 +78,31 @@ Specification requires.
 JetStream applies to topic targets only.
 
 The client's `deadline_offset` must be less than its `request_timeout`, or
-building the client fails as bad configuration. A request whose time left
-before its deadline is no more than its `deadline_offset` fails before it is
-sent:
+building the client fails as bad configuration.
+
+### Requests Without Enough Time
+
+A request whose time left before its deadline is no more than its
+`deadline_offset` fails before it is sent:
 
 - When its own `request_timeout` is no more than its `deadline_offset`, it
   fails as an invalid request.
 - When a shorter deadline from the caller leaves no more time than its
   `deadline_offset`, it fails as a timeout.
+
+The request is not sent because the handler's deadline, the arrival time plus
+`Mesh-Timeout` minus `Mesh-Deadline-Offset`, would fall before the request
+reached the handler. The handler would start with its deadline already
+passed, and the caller would wait for a reply that no longer matters.
+
+A deadline from the caller can leave a request too little time without anyone
+meaning it to:
+
+- A handler passes its own deadline to a request it makes, so each request
+  down a chain of requests has less time than the one before it.
+- Work done before the request uses part of the caller's time.
+- Each retry under one deadline starts with less time left than the one
+  before it.
 
 ## Subscriber Settings
 
