@@ -83,11 +83,12 @@ it uses for each.
 |---|---|
 | Bad configuration | A value does not match its format, a setting is given where it does not apply, or a combination of settings is not allowed, as described under [Settings](settings.md). |
 | Closed | A request or publish is made on a closed client, or a runtime is started on a closed client. |
+| Invalid request | A request's settings do not allow it to be sent, as described under [Request and Publish Settings](settings.md#request-and-publish-settings). |
 | Already started | A running runtime is started. |
 | Stopped | A runtime is started after it stopped. |
 | Stream covers a route | The boot check finds a stream covering an endpoint's subject. The failure names the subject and the stream. |
 | Handler failure | The endpoint handler serving a request failed. The failure carries the text of the reply's `Mesh-Handler-Error`. |
-| Timeout | A request's bound passes without a reply, or a JetStream publish's bound passes without an ack. |
+| Timeout | A request's deadline passes without a reply, a shorter deadline from the caller leaves a request no more time than its `deadline_offset` before it is sent, or a JetStream publish's deadline passes without an ack. |
 | No responders | Nothing subscribes to a request's subject. |
 
 The Service Mesh API Specification's own errors, `KindMismatch`,

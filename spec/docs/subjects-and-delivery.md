@@ -47,14 +47,14 @@ described under [Handler Results](jetstream.md#handler-results).
 
 ## Timeouts
 
-A request is bounded by its `request_timeout`. An implementation whose
-language gives the caller a deadline of its own, such as a context deadline,
-bounds the request by whichever comes first.
+A request's deadline is set by its `request_timeout`. An implementation
+whose language gives the caller a deadline of its own, such as a context
+deadline, sets the request's deadline by whichever comes first.
 
-A request fails as a timeout when the bound passes without a reply. It fails
-as having no responders when nothing subscribes to its subject.
+A request fails as a timeout when the deadline passes without a reply. It
+fails as having no responders when nothing subscribes to its subject.
 
-A JetStream publish waits for its ack under the same bound, as described
+A JetStream publish waits for its ack under the same deadline, as described
 under [Publishing](jetstream.md#publishing).
 
 ## Concurrency

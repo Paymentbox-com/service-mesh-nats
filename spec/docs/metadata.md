@@ -17,7 +17,7 @@ these keys. A transport sets them as described here.
 
 | Key | Set on | Value |
 |---|---|---|
-| `Mesh-Timeout` | Each request, by the requesting client | The time left before the request's bound when it is sent, in whole milliseconds. |
+| `Mesh-Timeout` | Each request, by the requesting client | The time left before the request's deadline when it is sent, in whole milliseconds. |
 | `Mesh-Deadline-Offset` | Each request, by the requesting client | The request's `deadline_offset`, in whole milliseconds. |
 | `Mesh-Deadline` | A request handed to an endpoint handler, when the request carries `Mesh-Timeout` | The handler's deadline, as a timestamp, as described under [Request Deadlines](#request-deadlines). |
 | `Mesh-Deadline` | A JetStream delivery from a consumer that acks | The delivery's ack deadline, as a timestamp, as described under [The Handler's Time Limit](jetstream.md#the-handlers-time-limit). |
@@ -35,14 +35,16 @@ plus `Mesh-Timeout`, minus `Mesh-Deadline-Offset`. A request without
 `Mesh-Deadline-Offset` has nothing subtracted.
 
 The offset makes the handler's deadline earlier than the time the caller
-stops waiting, so a handler that finishes by its deadline leaves time for its
-reply to travel back. A request depends on another service's reply arriving,
-not only on the NATS server, so its deadline is the one most affected by
-latency. JetStream deadlines are set by the server's ack wait and take no
-offset.
+stops waiting, to allow for the time the request takes to reach the handler
+and its reply takes to return. The caller's timeout starts when the request
+is sent, so the request's own travel time is already used when it arrives.
+
+A request depends on another service's reply arriving, not only on the NATS
+server, so its deadline is the one most affected by latency. JetStream
+deadlines are set by the server's ack wait and take no offset.
 
 A deadline is a limit the handler can act on, not one the transport
-enforces. The caller stops waiting when the request's bound passes, and a
+enforces. The caller stops waiting when the caller's deadline passes, and a
 reply sent after that is dropped. A handler runs even when its deadline has
 already passed when it starts, such as when the offset is no less than
 `Mesh-Timeout`.

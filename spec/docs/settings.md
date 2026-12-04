@@ -54,7 +54,7 @@ both.
 |---|---|---|---|---|
 | `url` | client | string | `nats://127.0.0.1:4222` | The server URL, or several separated by commas. An empty value takes the default. |
 | `name` | client | string | none | The connection name the client reports to the server. |
-| `connect_timeout` | client | duration | `5000` | The bound on the initial connection. |
+| `connect_timeout` | client | duration | `5000` | The deadline for the initial connection. |
 | `request_timeout` | client | duration | `30000` | The default of the `request_timeout` setting. |
 | `deadline_offset` | client | duration or zero | `0` | The default of the `deadline_offset` setting. |
 | `deployment_group` | runtime | string | required | The consumer group of every endpoint and subscriber whose consumer group is empty, as described under [Consumer Groups](subjects-and-delivery.md#consumer-groups). |
@@ -70,17 +70,22 @@ Specification requires.
 
 | Key | Read by | Format | Default | Meaning |
 |---|---|---|---|---|
-| `request_timeout` | request, publish | duration | the client's `request_timeout` | Bounds a request, and the wait for a JetStream publish's ack. On a request, the time left before the bound is sent as `Mesh-Timeout`, as described under [Metadata](metadata.md). |
+| `request_timeout` | request, publish | duration | the client's `request_timeout` | Sets the deadline of a request, and of the wait for a JetStream publish's ack. On a request, the time left before the deadline is sent as `Mesh-Timeout`, as described under [Metadata](metadata.md). |
 | `deadline_offset` | request | duration or zero | the client's `deadline_offset` | Sent as `Mesh-Deadline-Offset`, so the receiving runtime sets the handler's deadline that much earlier, as described under [Request Deadlines](metadata.md#request-deadlines). |
 | `stream` | publish | string | none | Makes the publish a JetStream publish to the named stream, as described under [Publishing](jetstream.md#publishing). |
 
-`stream` on a request fails the request as bad configuration, because
+`stream` on a request fails the request as an invalid request, because
 JetStream applies to topic targets only.
 
 The client's `deadline_offset` must be less than its `request_timeout`, or
 building the client fails as bad configuration. A request whose time left
-before its bound is no more than its `deadline_offset` fails as bad
-configuration before it is sent.
+before its deadline is no more than its `deadline_offset` fails before it is
+sent:
+
+- When its own `request_timeout` is no more than its `deadline_offset`, it
+  fails as an invalid request.
+- When a shorter deadline from the caller leaves no more time than its
+  `deadline_offset`, it fails as a timeout.
 
 ## Subscriber Settings
 

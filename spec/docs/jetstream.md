@@ -24,7 +24,7 @@ These rules follow:
 
 - `stream` in an endpoint's settings fails as bad configuration when the
   runtime is built.
-- `stream` in a request's settings fails the request as bad configuration.
+- `stream` in a request's settings fails the request as an invalid request.
 - Starting a runtime checks that no stream covers an endpoint's subject, as
   described under [The Boot Check](#the-boot-check).
 
@@ -60,8 +60,9 @@ The stream's retention decides how long it keeps a message:
 A plain publish to a subject a stream covers is stored, with no ack. When
 the publish's settings have `stream`, the transport sends a JetStream publish
 with the `Nats-Expected-Stream` header set to the stream, so a subject that
-lands in a different stream fails. It waits for the stream's ack, bounded as
-a request is, as described under [Timeouts](subjects-and-delivery.md#timeouts).
+lands in a different stream fails. It waits for the stream's ack, with the
+same deadline as a request, as described under
+[Timeouts](subjects-and-delivery.md#timeouts).
 
 The publish succeeds once the ack arrives. A publish the stream drops as a
 duplicate also succeeds. `Mesh-Message-Id` sets `Nats-Msg-Id`, as described
@@ -76,7 +77,7 @@ else listens on the subject:
 |---|---|---|
 | Yes | any | The ack, or the error carried in it. |
 | No | none | The NATS client library's error for a publish no stream answered. |
-| No | one or more | A timeout once the publish's bound passes. |
+| No | one or more | A timeout once the publish's deadline passes. |
 
 ## Subscribing
 
