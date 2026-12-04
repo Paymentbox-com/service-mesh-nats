@@ -7,6 +7,8 @@ same settings in the same formats, put the same metadata on messages, and
 deliver, acknowledge, and fail messages the same way, so services written in
 any of those languages share one mesh.
 
+This specification is compatible with the Service Mesh API Specification v0.5.0.
+
 It covers what every implementation must do the same way. Each
 implementation documents its own API names, error types, log output, and
 anything else its language decides.
