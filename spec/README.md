@@ -26,3 +26,15 @@ anything else its language decides.
 
 - [service-mesh-nats/go](../go/): the Go implementation, package `nats`.
 - [service-mesh-nats/ruby](../ruby/): the Ruby implementation, gem `service_mesh_nats`.
+
+## Development
+
+```
+mise install
+just check      # relative links and anchors in the Markdown files
+```
+
+`just links` also checks external links. A release is a tag. `just bump patch`,
+`just bump minor`, or `just bump major` raises the version in `VERSION` and
+commits that file. After the commit is pushed and passes CI, `just release`
+tags the commit `spec/vX.Y.Z` and pushes the tag.

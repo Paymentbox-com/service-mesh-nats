@@ -79,3 +79,14 @@ builds a client itself and calls `close` when done. `runtime.service_map` and
 - [Transport Specific Implementation](docs/transport-specific-implementation.md): subjects, configuration, settings, metadata, delivery, handler failure, timeouts, concurrency, lifecycle, logging, and errors
 - [JetStream](docs/jetstream.md): publishing to streams, consuming through consumers, their options, and inspecting streams and consumers
 - [Development](docs/development.md): the recipes and the tests
+
+## Development
+
+```
+mise install
+just install
+just check      # lint, test, build
+```
+
+[Development](docs/development.md) describes every recipe, the tests, and
+releasing a version, which is tagged `ruby/vX.Y.Z` and published to rubygems.org.
