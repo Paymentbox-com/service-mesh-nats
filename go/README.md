@@ -93,3 +93,13 @@ and `examples/client` run the two sides as separate processes, and the
 - [End-to-End Walkthrough](docs/e2e.md): the example server and client run against a local NATS server
 - [Development](docs/development.md): the recipes and the tests
 - [Local Behavior Runbook](docs/runbooks/local-behavior.md): checks of every setting against a local JetStream server, run by hand from several terminals
+
+## Development
+
+```
+mise install
+just check      # format check, vet, test, vulnerability scan, lint
+```
+
+[Development](docs/development.md) describes every recipe, the tests, and
+releasing a version, which is tagged `go/vX.Y.Z`.
