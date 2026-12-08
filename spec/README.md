@@ -32,9 +32,10 @@ anything else its language decides.
 ```
 mise install
 just check      # relative links and anchors in the Markdown files
+just links      # every link, including external ones
 ```
 
-`just links` also checks external links. A release is a tag. `just bump patch`,
-`just bump minor`, or `just bump major` raises the version in `VERSION` and
-commits that file. After the commit is pushed and passes CI, `just release`
-tags the commit `spec/vX.Y.Z` and pushes the tag.
+A release is a tag. `just bump patch`, `just bump minor`, or `just bump major`
+raises the version in `VERSION` and commits that file. After the commit is
+pushed and passes CI, `just release` tags the commit `spec/vX.Y.Z` and pushes
+the tag.

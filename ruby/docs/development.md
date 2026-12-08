@@ -37,4 +37,4 @@ this transport, and the other specs cover what is specific to NATS.
 
 ## Releasing
 
-Publishing to rubygems.org is described in [publishing.md](../publishing.md).
+Publishing to rubygems.org is described in [publishing.md](publishing.md).

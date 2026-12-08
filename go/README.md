@@ -99,7 +99,12 @@ and `examples/client` run the two sides as separate processes, and the
 ```
 mise install
 just check      # format check, vet, test, vulnerability scan, lint
+just test       # tests only
 ```
 
-[Development](docs/development.md) describes every recipe, the tests, and
-releasing a version, which is tagged `go/vX.Y.Z`.
+A release is a tag. `just bump patch`, `just bump minor`, or `just bump major`
+raises the version in `VERSION` and commits that file. After the commit is
+pushed and passes CI, `just release` tags the commit `go/vX.Y.Z`, pushes the tag,
+and has the Go module proxy fetch it.
+
+[Development](docs/development.md) describes every recipe and the tests.

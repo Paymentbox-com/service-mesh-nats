@@ -86,7 +86,16 @@ builds a client itself and calls `close` when done. `runtime.service_map` and
 mise install
 just install
 just check      # lint, test, build
+just test       # tests only
 ```
 
-[Development](docs/development.md) describes every recipe, the tests, and
-releasing a version, which is tagged `ruby/vX.Y.Z` and published to rubygems.org.
+The tests need `nats-server` on `PATH`.
+
+A release is a tag and a gem. `just bump patch`, `just bump minor`, or
+`just bump major` raises the version in `lib/service_mesh_nats/version.rb` and commits
+that file. After the commit is pushed and passes CI, `just release` tags the
+commit `ruby/vX.Y.Z`, builds the gem, and pushes it to rubygems.org.
+[Publishing](docs/publishing.md) covers the one-time setup and retrying a failed
+push.
+
+[Development](docs/development.md) describes every recipe and the tests.
