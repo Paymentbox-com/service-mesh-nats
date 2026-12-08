@@ -1,13 +1,13 @@
 # Transport Specific Implementation
 
 The [Service Mesh API
-Specification](https://github.com/Paymentbox-com/service-mesh-api) leaves some
+Specification](https://github.com/Paymentbox-com/service-mesh/tree/main/spec) leaves some
 behavior to each transport, such as how a `Target` becomes an address, what
 configuration it reads, and how delivery and failures work. This page describes
 what this transport does in each of those places.
 
 This transport follows the [Service Mesh NATS API
-Specification](https://github.com/Paymentbox-com/service-mesh-nats-api), which
+Specification](../../spec/), which
 defines the behavior every NATS transport shares.
 
 ## Targets
@@ -129,7 +129,7 @@ that serves the request subtracts it from `Mesh-Deadline`.
 
 A request whose time left is no more than its `deadline_offset` is not sent,
 as described under [Requests Without Enough
-Time](https://github.com/Paymentbox-com/service-mesh-nats-api/blob/main/docs/settings.md#requests-without-enough-time)
+Time](../../spec/docs/settings.md#requests-without-enough-time)
 in the specification, which gives the reason and the cases where it happens.
 
 - When the request's own `request_timeout` is no more than its

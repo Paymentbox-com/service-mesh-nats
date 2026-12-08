@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/Paymentbox-com/service-mesh-go/mesh"
+	"github.com/Paymentbox-com/service-mesh/go/mesh"
 )
 
 func TestClient_StreamFromTarget(t *testing.T) {

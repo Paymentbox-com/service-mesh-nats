@@ -11,7 +11,7 @@ import (
 	natsio "github.com/nats-io/nats.go"
 	"github.com/nats-io/nats.go/jetstream"
 
-	"github.com/Paymentbox-com/service-mesh-go/mesh"
+	"github.com/Paymentbox-com/service-mesh/go/mesh"
 )
 
 // Client implements mesh.Client over a NATS connection it owns. NewClient

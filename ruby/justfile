@@ -1,4 +1,4 @@
-# Task runner for service_mesh_nats. Run `just` with no arguments to see the menu.
+# Task runner for service-mesh-nats/ruby. Run `just` with no arguments to see the menu.
 #
 # Every Ruby recipe runs through `mise exec` so it uses the Ruby pinned in
 # mise.toml without relying on the shell's mise activation. If you run just from
@@ -34,12 +34,12 @@ build:
 publish:
     mise exec -- gem push pkg/service_mesh_nats-{{version}}.gem
 
-# Tag the current commit v<version> and push the tag; refuses a working tree with changes
+# Tag the current commit ruby/v<version> and push the tag; refuses a working tree with changes
 [group('release')]
 tag:
     test -z "$(git status --porcelain)" || (echo "commit or stash your changes first" && exit 1)
-    git tag -a v{{version}} -m "v{{version}}"
-    git push origin v{{version}}
+    git tag -a ruby/v{{version}} -m "ruby/v{{version}}"
+    git push origin ruby/v{{version}}
 
 # Tag the current commit, build the gem, and push it to rubygems.org
 [group('release')]
@@ -75,5 +75,5 @@ bump part:
     next="${major}.${minor}.${patch}"
     perl -pi -e "s/VERSION = \"$current\"/VERSION = \"$next\"/" lib/service_mesh_nats/version.rb
     grep -q "VERSION = \"$next\"" lib/service_mesh_nats/version.rb || (echo "could not update lib/service_mesh_nats/version.rb" >&2 && exit 1)
-    git commit -q -m "Release $next" -- lib/service_mesh_nats/version.rb
+    git commit -q -m "Release ruby v$next" -- lib/service_mesh_nats/version.rb
     echo "$current -> $next, committed"

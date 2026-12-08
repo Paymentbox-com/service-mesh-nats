@@ -18,8 +18,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Paymentbox-com/service-mesh-go/mesh"
-	"github.com/Paymentbox-com/service-mesh-nats-go/nats"
+	"github.com/Paymentbox-com/service-mesh-nats/go/nats"
+	"github.com/Paymentbox-com/service-mesh/go/mesh"
 )
 
 // pairs collects repeated key=value flags.

@@ -11,7 +11,7 @@ import (
 
 	natsio "github.com/nats-io/nats.go"
 
-	"github.com/Paymentbox-com/service-mesh-go/mesh"
+	"github.com/Paymentbox-com/service-mesh/go/mesh"
 )
 
 // flushBudget bounds the flush in Start and Stop when ctx has no deadline.

@@ -8,7 +8,7 @@ import (
 
 	"github.com/nats-io/nats.go/jetstream"
 
-	"github.com/Paymentbox-com/service-mesh-go/mesh"
+	"github.com/Paymentbox-com/service-mesh/go/mesh"
 )
 
 // newWithSubscriberMetadata builds a runtime with one subscriber on

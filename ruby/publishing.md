@@ -30,7 +30,7 @@ This stores an API key in `~/.gem/credentials`.
    ```
 
    `just release` runs three recipes in order. `just tag` tags the commit
-   `vX.Y.Z` and pushes the tag, and refuses when the working tree has
+   `ruby/vX.Y.Z` and pushes the tag, and refuses when the working tree has
    changes. `just build` writes `pkg/service_mesh_nats-X.Y.Z.gem`. `just publish` pushes
    that file and prompts for the MFA code. When the push fails after the tag
    exists, `just publish` alone retries it.

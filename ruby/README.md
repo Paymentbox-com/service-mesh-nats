@@ -1,15 +1,15 @@
-# service-mesh-nats-ruby
+# service-mesh-nats/ruby
 
 This library implements the Service Mesh API Specification v0.5.0.
 
 This library implements the Service Mesh NATS API Specification v0.3.0.
 
-service-mesh-nats-ruby is the Ruby implementation of the
-[Service Mesh API Specification](https://github.com/Paymentbox-com/service-mesh-api)
+`service-mesh-nats/ruby` is the Ruby implementation of the
+[Service Mesh API Specification](https://github.com/Paymentbox-com/service-mesh/tree/main/spec)
 over NATS, following the
-[Service Mesh NATS API Specification](https://github.com/Paymentbox-com/service-mesh-nats-api).
+[Service Mesh NATS API Specification](../spec/).
 It implements the Ruby contract in the `service_mesh` gem, from
-[service-mesh-ruby](https://github.com/Paymentbox-com/service-mesh-ruby), on
+[service-mesh/ruby](https://github.com/Paymentbox-com/service-mesh/tree/main/ruby), on
 top of the `nats-pure` client.
 
 The `ServiceMeshNats` module provides:

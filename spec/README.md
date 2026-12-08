@@ -1,7 +1,7 @@
 # Service Mesh NATS API
 
 The Service Mesh NATS API specifies how a transport implements the
-[Service Mesh API Specification](https://github.com/Paymentbox-com/service-mesh-api)
+[Service Mesh API Specification](https://github.com/Paymentbox-com/service-mesh/tree/main/spec)
 over NATS. Implementations in different languages that follow it read the
 same settings in the same formats, put the same metadata on messages, and
 deliver, acknowledge, and fail messages the same way, so services written in
@@ -24,5 +24,5 @@ anything else its language decides.
 
 ## Implementations
 
-- [service-mesh-nats-go](https://github.com/Paymentbox-com/service-mesh-nats-go): the Go implementation, package `nats`.
-- [service-mesh-nats-ruby](https://github.com/Paymentbox-com/service-mesh-nats-ruby): the Ruby implementation, gem `service_mesh_nats`.
+- [service-mesh-nats/go](../go/): the Go implementation, package `nats`.
+- [service-mesh-nats/ruby](../ruby/): the Ruby implementation, gem `service_mesh_nats`.

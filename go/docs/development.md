@@ -24,7 +24,7 @@ recipes.
 | `just vuln` | Reports reachable vulnerabilities with `govulncheck`. |
 | `just lint` | Reports lint findings with `golangci-lint`. |
 | `just check` | Runs the format check, `vet`, `test`, `vuln`, and `lint`, in the order CI runs them. |
-| `just release` | Tags the current commit with the version in `VERSION`, pushes the tag, and asks the Go module proxy to fetch it. It refuses a working tree with changes. |
+| `just release` | Tags the current commit `go/vX.Y.Z` with the version in `VERSION`, pushes the tag, and asks the Go module proxy to fetch it. It refuses a working tree with changes. |
 | `just bump patch`, `just bump minor`, `just bump major` | Raises the version in `VERSION` by one step and commits that file alone. A minor bump resets the patch number, and a major bump resets both. |
 
 ## Tests

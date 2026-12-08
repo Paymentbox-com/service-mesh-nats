@@ -1,15 +1,15 @@
-# service-mesh-nats-go
+# service-mesh-nats/go
 
 This library implements the Service Mesh API Specification v0.5.0.
 
 This library implements the Service Mesh NATS API Specification v0.3.0.
 
-service-mesh-nats-go is the Go implementation of the
-[Service Mesh API Specification](https://github.com/Paymentbox-com/service-mesh-api)
+`service-mesh-nats/go` is the Go implementation of the
+[Service Mesh API Specification](https://github.com/Paymentbox-com/service-mesh/tree/main/spec)
 over NATS, following the
-[Service Mesh NATS API Specification](https://github.com/Paymentbox-com/service-mesh-nats-api).
+[Service Mesh NATS API Specification](../spec/).
 It implements the Go contract in
-[service-mesh-go](https://github.com/Paymentbox-com/service-mesh-go) on top of
+[service-mesh/go](https://github.com/Paymentbox-com/service-mesh/tree/main/go) on top of
 the `nats.go` client.
 
 The `nats` package provides:
@@ -20,27 +20,27 @@ The `nats` package provides:
 
 The contract types it works with, such as `mesh.Target`, `mesh.Message`,
 `mesh.Endpoint`, and `mesh.Subscriber`, come from
-`github.com/Paymentbox-com/service-mesh-go/mesh`.
+`github.com/Paymentbox-com/service-mesh/go/mesh`.
 
 ## Install
 
-The module is `github.com/Paymentbox-com/service-mesh-nats-go`, and its one
+The module is `github.com/Paymentbox-com/service-mesh-nats/go`, and its one
 package, `nats`, is imported as
-`github.com/Paymentbox-com/service-mesh-nats-go/nats`.
+`github.com/Paymentbox-com/service-mesh-nats/go/nats`.
 
 ```sh
-go get github.com/Paymentbox-com/service-mesh-nats-go
+go get github.com/Paymentbox-com/service-mesh-nats/go
 ```
 
 Requires Go 1.26 or newer and a reachable NATS server. The module depends on
-`github.com/Paymentbox-com/service-mesh-go/mesh` and `github.com/nats-io/nats.go`.
+`github.com/Paymentbox-com/service-mesh/go/mesh` and `github.com/nats-io/nats.go`.
 
 ## Usage
 
 ```go
 import (
-    "github.com/Paymentbox-com/service-mesh-go/mesh"
-    "github.com/Paymentbox-com/service-mesh-nats-go/nats"
+    "github.com/Paymentbox-com/service-mesh-nats/go/nats"
+    "github.com/Paymentbox-com/service-mesh/go/mesh"
 )
 
 var (

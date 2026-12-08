@@ -11,7 +11,7 @@ import (
 
 	natsio "github.com/nats-io/nats.go"
 
-	"github.com/Paymentbox-com/service-mesh-go/mesh"
+	"github.com/Paymentbox-com/service-mesh/go/mesh"
 )
 
 // Configuration keys this package reads from a mesh.Config. Every value is a

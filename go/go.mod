@@ -1,9 +1,9 @@
-module github.com/Paymentbox-com/service-mesh-nats-go
+module github.com/Paymentbox-com/service-mesh-nats/go
 
 go 1.26.6
 
 require (
-	github.com/Paymentbox-com/service-mesh-go v0.5.0
+	github.com/Paymentbox-com/service-mesh/go v0.5.1
 	github.com/nats-io/nats-server/v2 v2.15.0
 	github.com/nats-io/nats.go v1.55.0
 )

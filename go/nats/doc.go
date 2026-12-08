@@ -1,6 +1,6 @@
 // Package nats implements the mesh contract over NATS using nats.go. It
 // follows the Service Mesh NATS API Specification,
-// https://github.com/Paymentbox-com/service-mesh-nats-api.
+// https://github.com/Paymentbox-com/service-mesh-nats/tree/main/spec.
 //
 // # Targets
 //

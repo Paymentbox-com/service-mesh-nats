@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Paymentbox-com/service-mesh-go/mesh"
+	"github.com/Paymentbox-com/service-mesh/go/mesh"
 )
 
 func TestSubject(t *testing.T) {
