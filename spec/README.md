@@ -7,7 +7,7 @@ same settings in the same formats, put the same metadata on messages, and
 deliver, acknowledge, and fail messages the same way, so services written in
 any of those languages share one mesh.
 
-This specification is compatible with the Service Mesh API Specification v0.5.0.
+This specification is compatible with the Service Mesh API Specification v0.5.1.
 
 It covers what every implementation must do the same way. Each
 implementation documents its own API names, error types, log output, and
@@ -32,9 +32,10 @@ anything else its language decides.
 ```
 mise install
 just check      # relative links and anchors in the Markdown files
+just links      # every link, including external ones
 ```
 
-`just links` also checks external links. A release is a tag. `just bump patch`,
-`just bump minor`, or `just bump major` raises the version in `VERSION` and
-commits that file. After the commit is pushed and passes CI, `just release`
-tags the commit `spec/vX.Y.Z` and pushes the tag.
+A release is a tag. `just bump patch`, `just bump minor`, or `just bump major`
+raises the version in `VERSION` and commits that file. After the commit is
+pushed and passes CI, `just release` tags the commit `spec/vX.Y.Z` and pushes
+the tag.

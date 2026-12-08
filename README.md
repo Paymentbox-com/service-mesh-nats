@@ -12,7 +12,7 @@ according to it.
 - [ruby](ruby/): the Ruby transport, gem `service_mesh_nats`, module `ServiceMeshNats`.
 
 Each directory has its own version and is released on its own. Its release
-tags carry the directory's name as a prefix, such as `go/v0.9.0`. The
+tags carry the directory's name as a prefix, such as `go/v0.9.1`. The
 Development section of each directory's README covers development for that
 directory's contents and releasing new versions of the specification or
 transports.
