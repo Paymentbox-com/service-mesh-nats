@@ -6,20 +6,31 @@ module ServiceMeshNats
   # Configuration keys this transport reads beyond ServiceMesh::DEPLOYMENT_GROUP_KEY.
   # Every value is a string. Durations are whole numbers of milliseconds, such
   # as "5000" or "250".
-  # The server URL, or a comma-separated list of them.
+
+  # The server URL, or a comma-separated list of them. Default
+  # "nats://127.0.0.1:4222". An empty value takes the default.
   URL_KEY = "url"
+  # The connection name reported to the server. Unset, the client reports no
+  # name.
   NAME_KEY = "name"
+  # How long the initial connection may take, in milliseconds. Default
+  # "5000".
   CONNECT_TIMEOUT_KEY = "connect_timeout"
+  # How long a request waits for its reply, and a JetStream publish for its
+  # ack, in milliseconds. Default "30000". It is also a request and publish
+  # setting.
   REQUEST_TIMEOUT_KEY = "request_timeout"
   # How much earlier than the caller's deadline the handler's deadline falls,
   # in whole milliseconds, or "0". Sent on each request as
   # ServiceMesh::DEADLINE_OFFSET_KEY. Default "0". It must be less than
   # REQUEST_TIMEOUT_KEY. It is also a request setting.
   DEADLINE_OFFSET_KEY = "deadline_offset"
+  # The most handlers that run at once, across every endpoint and subscriber,
+  # as a positive integer. Default is the processor count.
   CONCURRENCY_KEY = "concurrency"
   # The most times one JetStream message is delivered, as a positive integer.
-  # In a runtime's config it is the default for subscribers that do not set
-  # it. It is also a subscriber setting.
+  # Default 5. In a runtime's config it is the default for subscribers that do
+  # not set it. It is also a subscriber setting.
   MAX_DELIVER_KEY = "max_deliver"
 
   # JetStream settings, read from an Endpoint's or Subscriber's metadata over
@@ -29,39 +40,46 @@ module ServiceMeshNats
   #
   # The stream name. A Subscriber consumes from a consumer on it, and a
   # publish waits for its ack. On an Endpoint it is BadConfig, and on a
-  # request it is InvalidRequest.
+  # request it is InvalidRequest. Unset, a Subscriber uses a core subscription
+  # and a publish is a core publish.
   STREAM_KEY = "stream"
   # "true" or "false". "false" leaves a named consumer group's consumer to be
-  # created outside the runtime.
+  # created outside the runtime. Default "true".
   CREATE_CONSUMER_KEY = "create_consumer"
-  # "double", "explicit", or "none".
+  # "double", "explicit", or "none". Default "double".
   ACK_POLICY_KEY = "ack_policy"
   # Milliseconds the server waits for an ack before it sends a message again.
-  # Ignored when BACKOFF_KEY is set.
+  # Ignored when BACKOFF_KEY is set. Unset, the server's default applies.
   ACK_WAIT_KEY = "ack_wait"
   # Comma-separated milliseconds, one for each delivery in turn, that set how
   # long the server waits for an ack before it sends the message again.
   # Deliveries past the end of the list use its last entry. The server sets
   # the consumer's ack wait to the first entry. MAX_DELIVER_KEY must exceed
-  # its length.
+  # its length. Unset, the consumer has no backoff.
   BACKOFF_KEY = "backoff"
   # Milliseconds the server waits before it sends a failed message again.
+  # Unset, the server sends a failed message again right away.
   NAK_DELAY_KEY = "nak_delay"
-  # The most unacked messages the consumer allows at once.
+  # The most unacked messages the consumer allows at once. Unset, the server's
+  # default applies.
   MAX_ACK_PENDING_KEY = "max_ack_pending"
-  # "all" or "new", where a newly created consumer starts.
+  # "all" or "new", where a newly created consumer starts. Default "all".
   DELIVER_POLICY_KEY = "deliver_policy"
-  # Milliseconds a consumer outlives its last puller.
+  # Milliseconds a consumer outlives its last puller. Default "604800000" (7
+  # days) for a named consumer group, "300000" (5 minutes) for an ordered
+  # consumer, and the server's default otherwise.
   CONSUMER_INACTIVE_THRESHOLD_KEY = "consumer_inactive_threshold"
   # Milliseconds the server keeps a pull open while it has nothing to send. At
   # least 1000. Also a runtime config key, where it is the default for
-  # subscribers that do not set it.
+  # subscribers that do not set it. Default "30000".
   PULL_EXPIRY_KEY = "pull_expiry"
   # Milliseconds between the server's heartbeats on an open pull that has
   # nothing to send. From 500 to 30000, and no more than half of
   # PULL_EXPIRY_KEY. Two missed heartbeats make the subscriber pull again.
   # Also a runtime config key, where it is the default for subscribers that
-  # do not set it.
+  # do not set it. Default half of PULL_EXPIRY_KEY, up to "30000". For an
+  # ordered consumer, "5000", or half of PULL_EXPIRY_KEY when that is under
+  # "10000".
   PULL_HEARTBEAT_KEY = "pull_heartbeat"
 
   # Metadata keys the runtime adds to each JetStream delivery it hands to a

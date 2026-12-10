@@ -59,17 +59,26 @@ The stream's retention decides how long it keeps a message:
 All values are strings, and durations are whole numbers of milliseconds,
 such as `"120000"`.
 
-Each setting is read from the first of these that has it:
+`Publish` reads `stream` and `request_timeout` from the first of these that
+has them:
 
-1. The per-call options of `Request` or `Publish`.
-2. The `Endpoint`'s or `Subscriber`'s metadata.
-3. The `Target`'s metadata.
+1. The per-call options of `Publish`.
+2. The `Target`'s metadata.
+3. The default in the table below.
+
+A subscriber reads its options from the first of these that has them:
+
+1. The `Subscriber`'s metadata.
+2. The `Target`'s metadata.
+3. The runtime's `Config`, for `max_deliver`, `pull_expiry`, and
+   `pull_heartbeat`.
 4. The default in the table below.
 
-The target's metadata holds the settings declared for the target, and the
-other two override them for one call or one subscriber. `stream` and
-`request_timeout` are read by `Publish`. The others are read from the
-settings of a subscriber that has `stream`, and ignored everywhere else.
+The target's metadata holds the settings declared for the target. A call's
+options override them for that call, and a subscriber's metadata overrides
+them for that subscriber. A subscriber reads every option but
+`request_timeout`, and only when it has `stream`. The options are ignored
+everywhere else.
 
 | Key | Read by | Default | Meaning | Sent over the connection |
 |---|---|---|---|---|
@@ -84,8 +93,8 @@ settings of a subscriber that has `stream`, and ignored everywhere else.
 | `max_ack_pending` | subscriber | the server's | The most unacked messages the consumer allows at once. | Yes, to the server, in the consumer's settings. |
 | `deliver_policy` | subscriber | `all` | `all` or `new`, where a newly created consumer starts in the stream. | Yes, to the server, in the consumer's settings. |
 | `consumer_inactive_threshold` | subscriber | `604800000` (7 days) for a named group, `300000` (5 minutes) for an ordered consumer, and the server's for other `none` consumers | How long the consumer outlives its last puller. | Yes, to the server, in the consumer's settings. |
-| `pull_expiry` | subscriber | the runtime configuration's `pull_expiry`, or `30000` | How long the server keeps a pull open while it has nothing to send. At least `1000`. | No. It sets how long each pull request lasts. |
-| `pull_heartbeat` | subscriber | the runtime configuration's `pull_heartbeat`, or half of `pull_expiry` and no more than `30000`. For an ordered consumer, `5000`, or half of `pull_expiry` when `pull_expiry` is under `10000`. | How often the server signals an open pull that has nothing to send. Two missed heartbeats make the subscriber pull again. From `500` to `30000`, and no more than half of `pull_expiry`. | No. It is requested with each pull. |
+| `pull_expiry` | subscriber | the runtime configuration's `pull_expiry`, or `30000` | How long the server keeps a pull open while it has nothing to send. At least `1000`. | Yes, to the server, in each pull request. |
+| `pull_heartbeat` | subscriber | the runtime configuration's `pull_heartbeat`, or half of `pull_expiry` and no more than `30000`. For an ordered consumer, `5000`, or half of `pull_expiry` when `pull_expiry` is under `10000`. | How often the server signals an open pull that has nothing to send. Two missed heartbeats make the subscriber pull again. From `500` to `30000`, and no more than half of `pull_expiry`. | Yes, to the server, in each pull request. |
 
 The consumer's settings are sent only when the runtime creates or updates
 the consumer, so with `create_consumer = "false"` none of them are sent. No

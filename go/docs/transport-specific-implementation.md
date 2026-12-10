@@ -20,8 +20,9 @@ Targets are literal and hold no wildcards.
 ## Configuration
 
 All values are strings. `NewClient` reads the connection keys, and `New` reads
-`deployment_group`, which is required, `concurrency`, and `max_deliver`. Each
-constructor ignores the other's keys, so one `Config` can be given to both.
+`deployment_group`, which is required, `concurrency`, `max_deliver`,
+`pull_expiry`, and `pull_heartbeat`. Each constructor ignores the other's
+keys, so one `Config` can be given to both.
 
 | Key | Read by | Default | Meaning | Sent over the connection |
 |---|---|---|---|---|
@@ -31,8 +32,10 @@ constructor ignores the other's keys, so one `Config` can be given to both.
 | `request_timeout` | `NewClient` | `30000` | How long `Request` waits for a reply, and a JetStream publish waits for its ack. A context deadline that comes sooner ends the call instead. A target's metadata or a call's options can override it, as described under [Settings](#settings). | Yes, on each request. The time left before the deadline goes to the endpoint as the `Mesh-Timeout` header. |
 | `deadline_offset` | `NewClient` | `0` | How much earlier than the caller's deadline the handler's deadline falls, as described under [The Deadline Offset](#the-deadline-offset). It must be less than `request_timeout`. A target's metadata or a call's options can override it. | Yes, on each request, as the `Mesh-Deadline-Offset` header. |
 | `deployment_group` | `New` | required | The queue group that endpoints and subscribers join. | Yes, to the server, as the queue group of every endpoint and subscriber whose `ConsumerGroup` is empty, and as the consumer name of such a JetStream subscriber. |
-| `concurrency` | `New` | CPU count | The most handlers that run at once. | No. |
+| `concurrency` | `New` | CPU count | The most handlers that run at once. | It sizes each JetStream pull request. Otherwise no. |
 | `max_deliver` | `New` | `5` | The most times one JetStream message is delivered, for subscribers that do not set their own. | Yes, to the server, in the settings of each consumer the runtime creates or updates. |
+| `pull_expiry` | `New` | `30000` | The default `pull_expiry` of JetStream subscribers, as described under [JetStream's options](jetstream.md#options). | Yes, to the server, in each pull request. |
+| `pull_heartbeat` | `New` | half of `pull_expiry`, up to `30000` | The default `pull_heartbeat` of JetStream subscribers, as described under [JetStream's options](jetstream.md#options). | Yes, to the server, in each pull request. |
 
 Every duration is a whole number of milliseconds with no unit, such as
 `"250"`, and is more than 0. `deadline_offset` may also be `"0"`.
@@ -43,19 +46,33 @@ to `New` with `nats.WithLogger`, and defaults to `slog.Default()`.
 
 ## Settings
 
-Settings that apply to one call, endpoint, or subscriber are read from the
-first of these that has them:
+`Request` and `Publish` read each setting from the first of these that has
+it:
 
-1. The per-call options of `Request` or `Publish`.
-2. The `Endpoint`'s or `Subscriber`'s metadata.
-3. The `Target`'s metadata.
-4. The `Config` given to `NewClient` or `New`, or this package's default.
+1. The call's per-call options.
+2. The `Target`'s metadata.
+3. The `Config` given to `NewClient`, for `request_timeout` and
+   `deadline_offset`.
+4. This package's default.
 
 `Request` reads `request_timeout`, `deadline_offset`, and `stream`. `Publish`
-reads `request_timeout` and `stream`. `New` reads
-`stream` and the other JetStream options listed in
-[JetStream](jetstream.md#options). Endpoint and subscriber settings are read
-when `New` runs.
+reads `request_timeout` and `stream`.
+
+`New` reads each setting of an endpoint or subscriber from the first of these
+that has it:
+
+1. The `Endpoint`'s or `Subscriber`'s metadata.
+2. The `Target`'s metadata.
+3. The `Config` given to `New`, for `max_deliver`, `pull_expiry`, and
+   `pull_heartbeat`.
+4. This package's default.
+
+`New` reads `stream` and the other JetStream options listed in
+[JetStream](jetstream.md#options).
+
+A key this package does not read is ignored, and does not return an error,
+in a `Config`, in per-call options, and in metadata. A misspelled key leaves
+its setting at its default.
 
 Settings are not message metadata, and the transport never sends a setting
 as a header under its own key. Some settings change what the transport
