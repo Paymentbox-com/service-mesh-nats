@@ -60,18 +60,26 @@ The stream's retention decides how long it keeps a message:
 All values are strings, and durations are whole numbers of milliseconds,
 such as `"120000"`.
 
-Each setting is read from the first of these that has it:
+`publish` reads `stream` and `request_timeout` from the first of these that
+has them:
 
-1. The per-call options of `request` or `publish`.
-2. The `Endpoint`'s or `Subscriber`'s metadata.
-3. The `Target`'s metadata.
-4. The runtime's config, for the settings that have a runtime default.
-5. The default in the table below.
+1. The per-call options of `publish`.
+2. The `Target`'s metadata.
+3. The default in the table below.
 
-The target's metadata holds the settings declared for the target, and the
-first two override them for one call or one subscriber. `publish` reads
-`stream` and `request_timeout`. A subscriber that has `stream` reads the
-rest, and they are ignored everywhere else.
+A subscriber reads its options from the first of these that has them:
+
+1. The `Subscriber`'s metadata.
+2. The `Target`'s metadata.
+3. The runtime's config, for `max_deliver`, `pull_expiry`, and
+   `pull_heartbeat`.
+4. The default in the table below.
+
+The target's metadata holds the settings declared for the target. A call's
+options override them for that call, and a subscriber's metadata overrides
+them for that subscriber. A subscriber reads every option but
+`request_timeout`, and only when it has `stream`. The options are ignored
+everywhere else.
 
 | Key | Read by | Default | Meaning | Sent over the connection |
 |---|---|---|---|---|

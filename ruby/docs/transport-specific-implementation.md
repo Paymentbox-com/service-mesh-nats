@@ -48,20 +48,33 @@ The JetStream settings of targets, subscribers, and calls are described under
 
 ## Settings
 
-A setting can be given in more than one place. Each is read from the first of
-these that has it:
+`request` and `publish` read each setting from the first of these that has
+it:
 
-1. The per-call options of `request` or `publish`.
-2. The `Endpoint`'s or `Subscriber`'s metadata.
-3. The `Target`'s metadata.
-4. The client's or runtime's config.
-5. The default.
+1. The call's per-call options.
+2. The `Target`'s metadata.
+3. The config given to `Client.new`, for `request_timeout` and
+   `deadline_offset`.
+4. The default.
 
-A setting is read only where it applies. `request` and `publish` read the
-per-call options and the target, and a runtime reads an endpoint's or
-subscriber's metadata and its target. `request` reads `request_timeout`,
-`deadline_offset`, and `stream`, and `publish` reads `request_timeout` and
-`stream`.
+`request` reads `request_timeout`, `deadline_offset`, and `stream`, and
+`publish` reads `request_timeout` and `stream`.
+
+`Runtime.new` reads each setting of an endpoint or subscriber from the first
+of these that has it:
+
+1. The `Endpoint`'s or `Subscriber`'s metadata.
+2. The `Target`'s metadata.
+3. The config given to `Runtime.new`, for `max_deliver`, `pull_expiry`, and
+   `pull_heartbeat`.
+4. The default.
+
+`Runtime.new` reads `stream` and the other JetStream options listed in
+[Options](jetstream.md#options).
+
+A key this gem does not read is ignored, and does not raise, in a config, in
+per-call options, and in metadata. A misspelled key leaves its setting at its
+default.
 
 `stream` on an endpoint raises `BadConfig` from `Runtime.new`, and on a
 request raises `InvalidRequest` from `request`.

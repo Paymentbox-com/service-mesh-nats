@@ -69,7 +69,7 @@ const (
 	// StreamKey names a JetStream stream. On Publish it sends a JetStream
 	// publish that expects this stream and waits for its ack. On a
 	// Subscriber it consumes from a consumer on this stream. On an Endpoint
-	// or a Request it is ErrBadConfig.
+	// it is ErrBadConfig, and on a Request it is ErrInvalidRequest.
 	StreamKey = "stream"
 
 	// CreateConsumerKey is "true" or "false". Default "true". "false" leaves

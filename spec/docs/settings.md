@@ -26,20 +26,29 @@ request or publish fails that call.
 
 ## Where a Setting Is Read
 
-A setting can be given in more than one place. A transport takes the first
-value it finds in:
+A setting can be given in more than one place. A request or publish reads
+settings from different places than an endpoint or subscriber does. The only
+place both read is the target's metadata.
 
-1. The per-call options of a request or publish.
-2. The endpoint's or subscriber's metadata.
-3. The target's metadata.
-4. The client's or runtime's configuration, for the settings that have a
-   configuration key.
-5. The default given on this page.
+A request or publish takes the first value it finds in:
 
-A setting is read only where it applies. A request and a publish read the
-per-call options, the target, and the client's configuration. A runtime reads
-an endpoint's or subscriber's metadata, its target, and the runtime's
-configuration. A setting given anywhere else is ignored.
+1. The per-call options of the request or publish.
+2. The target's metadata.
+3. The client's configuration, for the settings that have a configuration
+   key.
+4. The default given on this page.
+
+An endpoint or subscriber takes the first value it finds in:
+
+1. The endpoint's or subscriber's metadata.
+2. The target's metadata.
+3. The runtime's configuration, for the settings that have a configuration
+   key.
+4. The default given on this page.
+
+A setting given anywhere else is ignored. A key that this page does not list
+is ignored too, and does not fail, so a misspelled key leaves its setting at
+its default.
 
 A setting is never sent as a message header under its own key. Some settings
 change what the transport sends, as each one's description says.

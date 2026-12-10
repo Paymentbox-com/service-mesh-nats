@@ -48,12 +48,19 @@
 //
 // # Settings
 //
-// Each setting is read from the first of these that has it: the per-call
-// options of Request or Publish, the Endpoint's or Subscriber's Metadata,
-// the Target's Metadata, and this package's default. For MaxDeliverKey and
-// the pull keys, the runtime's Config comes before the default. Endpoint and
-// Subscriber settings are read at construction. StreamKey and the other
-// JetStream options configure a JetStream subscriber.
+// Request and Publish read each setting from the first of these that has
+// it: the call's per-call options, the Target's Metadata, the Config given
+// to NewClient for RequestTimeoutKey and DeadlineOffsetKey, and this
+// package's default.
+//
+// New reads each setting of an Endpoint or Subscriber from the first of
+// these that has it: its Metadata, the Target's Metadata, the Config given
+// to New for MaxDeliverKey and the pull keys, and this package's default.
+// StreamKey and the other JetStream options configure a JetStream
+// subscriber.
+//
+// A key this package does not read is ignored, and does not return an
+// error.
 //
 // Request reads RequestTimeoutKey, DeadlineOffsetKey, and StreamKey. A
 // request is not sent, and Request returns ErrInvalidRequest, when StreamKey
